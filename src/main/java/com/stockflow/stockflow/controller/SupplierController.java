@@ -3,6 +3,7 @@ package com.stockflow.stockflow.controller;
 import com.stockflow.stockflow.dto.request.SupplierRequestDTO;
 import com.stockflow.stockflow.dto.response.SupplierResponseDTO;
 import com.stockflow.stockflow.service.SupplierService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,7 +19,7 @@ public class SupplierController {
 
     @PostMapping
     public ResponseEntity<SupplierResponseDTO> createSupplier(
-            @RequestBody SupplierRequestDTO requestDTO) {
+            @Valid @RequestBody SupplierRequestDTO requestDTO) {
 
         SupplierResponseDTO responseDTO = supplierService.createSupplier(requestDTO);
 
@@ -44,7 +45,7 @@ public class SupplierController {
     @PutMapping("/{id}")
     public ResponseEntity<SupplierResponseDTO> updateSupplier(
             @PathVariable Long id,
-            @RequestBody SupplierRequestDTO requestDTO) {
+            @Valid @RequestBody SupplierRequestDTO requestDTO) {
 
         SupplierResponseDTO responseDTO = supplierService.updateSupplier(id, requestDTO);
 

@@ -3,6 +3,7 @@ package com.stockflow.stockflow.controller;
 import com.stockflow.stockflow.dto.request.CategoryRequestDTO;
 import com.stockflow.stockflow.dto.response.CategoryResponseDTO;
 import com.stockflow.stockflow.service.CategoryService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,7 +19,7 @@ public class CategoryController {
 
     @PostMapping
     public ResponseEntity<CategoryResponseDTO> createCategory(
-            @RequestBody CategoryRequestDTO requestDTO) {
+            @Valid @RequestBody CategoryRequestDTO requestDTO) {
 
         CategoryResponseDTO responseDTO = categoryService.createCategory(requestDTO);
 
@@ -44,7 +45,7 @@ public class CategoryController {
     @PutMapping("/{id}")
     public ResponseEntity<CategoryResponseDTO> updateCategory(
             @PathVariable Long id,
-            @RequestBody CategoryRequestDTO requestDTO) {
+            @Valid @RequestBody CategoryRequestDTO requestDTO) {
 
         CategoryResponseDTO responseDTO = categoryService.updateCategory(id, requestDTO);
 

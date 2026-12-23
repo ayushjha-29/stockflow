@@ -3,6 +3,7 @@ package com.stockflow.stockflow.controller;
 import com.stockflow.stockflow.dto.request.ProductRequestDTO;
 import com.stockflow.stockflow.dto.response.ProductResponseDTO;
 import com.stockflow.stockflow.service.ProductService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,7 +19,7 @@ public class ProductController {
 
     @PostMapping
     public ResponseEntity<ProductResponseDTO> createProduct(
-            @RequestBody ProductRequestDTO requestDTO) {
+            @Valid @RequestBody ProductRequestDTO requestDTO) {
 
         ProductResponseDTO responseDTO = productService.createProduct(requestDTO);
 
@@ -44,7 +45,7 @@ public class ProductController {
     @PutMapping("/{id}")
     public ResponseEntity<ProductResponseDTO> updateProduct(
             @PathVariable Long id,
-            @RequestBody ProductRequestDTO requestDTO) {
+            @Valid @RequestBody ProductRequestDTO requestDTO) {
 
         ProductResponseDTO responseDTO = productService.updateProduct(id, requestDTO);
 

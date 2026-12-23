@@ -3,6 +3,7 @@ package com.stockflow.stockflow.controller;
 import com.stockflow.stockflow.dto.request.StockMovementRequestDTO;
 import com.stockflow.stockflow.dto.response.StockMovementResponseDTO;
 import com.stockflow.stockflow.service.StockMovementService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,7 +19,7 @@ public class StockMovementController {
 
     @PostMapping
     public ResponseEntity<StockMovementResponseDTO> recordStockMovement(
-            @RequestBody StockMovementRequestDTO requestDTO) {
+            @Valid @RequestBody StockMovementRequestDTO requestDTO) {
 
         StockMovementResponseDTO responseDTO =
                 stockMovementService.recordStockMovement(requestDTO);
