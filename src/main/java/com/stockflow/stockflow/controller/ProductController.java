@@ -1,6 +1,7 @@
 package com.stockflow.stockflow.controller;
 
 import com.stockflow.stockflow.dto.request.ProductRequestDTO;
+import com.stockflow.stockflow.dto.response.ProductPageResponseDTO;
 import com.stockflow.stockflow.dto.response.ProductResponseDTO;
 import com.stockflow.stockflow.service.ProductService;
 import jakarta.validation.Valid;
@@ -27,11 +28,16 @@ public class ProductController {
     }
 
     @GetMapping
-    public ResponseEntity<List<ProductResponseDTO>> getAllProducts() {
+    public ResponseEntity<ProductPageResponseDTO> getAllProducts(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "asc") String direction) {
 
-        List<ProductResponseDTO> responseList = productService.getAllProducts();
+        ProductPageResponseDTO responseDTO =
+                productService.getAllProducts(page, size, sortBy, direction);
 
-        return ResponseEntity.ok(responseList);
+        return ResponseEntity.ok(responseDTO);
     }
 
     @GetMapping("/{id}")
