@@ -1,6 +1,7 @@
 package com.stockflow.stockflow.controller;
 
 import com.stockflow.stockflow.dto.request.CategoryRequestDTO;
+import com.stockflow.stockflow.dto.response.CategoryPageResponseDTO;
 import com.stockflow.stockflow.dto.response.CategoryResponseDTO;
 import com.stockflow.stockflow.service.CategoryService;
 import jakarta.validation.Valid;
@@ -27,11 +28,16 @@ public class CategoryController {
     }
 
     @GetMapping
-    public ResponseEntity<List<CategoryResponseDTO>> getAllCategories() {
+    public ResponseEntity<CategoryPageResponseDTO> getAllCategories(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "asc") String direction) {
 
-        List<CategoryResponseDTO> responseList = categoryService.getAllCategories();
+        CategoryPageResponseDTO responseDTO =
+                categoryService.getAllCategories(page, size, sortBy, direction);
 
-        return ResponseEntity.ok(responseList);
+        return ResponseEntity.ok(responseDTO);
     }
 
     @GetMapping("/{id}")

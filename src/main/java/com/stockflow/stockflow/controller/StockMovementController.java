@@ -1,6 +1,7 @@
 package com.stockflow.stockflow.controller;
 
 import com.stockflow.stockflow.dto.request.StockMovementRequestDTO;
+import com.stockflow.stockflow.dto.response.StockMovementPageResponseDTO;
 import com.stockflow.stockflow.dto.response.StockMovementResponseDTO;
 import com.stockflow.stockflow.service.StockMovementService;
 import jakarta.validation.Valid;
@@ -28,12 +29,16 @@ public class StockMovementController {
     }
 
     @GetMapping
-    public ResponseEntity<List<StockMovementResponseDTO>> getAllStockMovements() {
+    public ResponseEntity<StockMovementPageResponseDTO> getAllStockMovements(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "movementDate") String sortBy,
+            @RequestParam(defaultValue = "desc") String direction) {
 
-        List<StockMovementResponseDTO> responseList =
-                stockMovementService.getAllStockMovements();
+        StockMovementPageResponseDTO responseDTO =
+                stockMovementService.getAllStockMovements(page, size, sortBy, direction);
 
-        return ResponseEntity.ok(responseList);
+        return ResponseEntity.ok(responseDTO);
     }
 
     @GetMapping("/product/{productId}")
